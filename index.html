@@ -334,6 +334,8 @@ footer{position:relative;margin-top:120px;border-top:1px solid var(--line);overf
 .foot-land{position:absolute;inset:auto 0 0;z-index:0;opacity:.6;pointer-events:none}
 .foot-land svg{width:100%;height:auto}
 .foot-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px 34px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.dev-credit{position:relative;z-index:1;text-align:center;padding-block:0 30px;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.dev-credit b{font-weight:500;color:var(--teal)}
 .to-top{position:fixed;right:22px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(14,19,26,.8);backdrop-filter:blur(10px);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(20px);transition:all .5s var(--ease)}
 .to-top.show{opacity:1;transform:none}
 .to-top:hover{border-color:var(--teal);color:var(--teal)}
@@ -807,6 +809,7 @@ section[id]{scroll-margin-top:80px}
   <div class="big-word">NeuroVector</div>
   <div class="foot-land" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice"><path d="M0 200 V150 L200 130 L380 140 L560 100 L700 120 L860 60 L940 40 L1020 70 L1180 110 L1440 120 V200Z" fill="#0C0F14"/></svg></div>
   <div class="container foot-bottom"><span>© <span id="yr"></span> NeuroVector · Software · AI · Engineering</span><span>Hermosillo, Sonora · México</span></div>
+  <div class="container dev-credit">Diseñado y desarrollado por <b>Jesus Antonio Aguilar Corrales</b></div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
