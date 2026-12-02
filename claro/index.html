@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroVector Claro</title>
+<meta name="description" content="NeuroVector — Software, IA e ingeniería para empresas. Hermosillo, Sonora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: airy light canvas, floating pill nav, product-UI hero, bento services, toggled before/after */
+:root{
+  --bg:#F6F8FA; --surface:#FFFFFF; --stone:#E8EDF2; --stone-2:#DCE3EA;
+  --ink:#0B0F14; --ink-2:#2A3440; --muted:#5B6675; --line:rgba(11,15,20,.08); --line-2:rgba(11,15,20,.14);
+  --teal:#00B39A; --teal-brand:#00D1B2; --teal-soft:#E2F8F4; --blue:#0091E6; --blue-soft:#E3F2FD; --accent:#FF8A00; --accent-soft:#FFF1E0;
+  --grad:linear-gradient(100deg,var(--teal-brand),var(--blue));
+  --shadow:0 1px 2px rgba(11,15,20,.04),0 12px 32px -14px rgba(11,15,20,.16);
+  --shadow-lg:0 2px 4px rgba(11,15,20,.04),0 30px 70px -24px rgba(11,15,20,.25);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;font-size:106.25%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,svg{display:block}
+::selection{background:var(--teal-brand);color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.03em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:10px}
+.label::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--grad)}
+section{position:relative}
+.sec{padding-block:clamp(80px,11vw,140px)}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.08;font-weight:600;margin:14px 0 16px}
+.sec-head h2 span{font-weight:300}
+.sec-head p{color:var(--muted);font-size:1.02rem;max-width:560px}
+.sec-head.center p{margin-inline:auto}
+
+/* progress + bg */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:80}
+.blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:blob 18s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:520px;background:#BFF3EA;top:-120px;right:-80px}
+.blob.b2{width:440px;height:440px;background:#CFE8FB;top:180px;right:30%;animation-duration:22s}
+.blob.b3{width:360px;height:360px;background:#FFE6CC;bottom:-80px;left:-80px;animation-duration:26s;opacity:.45}
+@keyframes blob{to{transform:translate(-40px,40px) scale(1.08)}}
+.dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(11,15,20,.09) 1px,transparent 1px);background-size:26px 26px;-webkit-mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+
+/* nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;transition:top .4s var(--ease)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 18px;border-radius:999px;border:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s,backdrop-filter .4s}
+.nav.scrolled .nav-in{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-color:var(--line);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.08rem;letter-spacing:-.02em}
+.brand svg{width:54px}
+.brand b{font-weight:600;color:var(--teal)}
+.links{display:flex;gap:6px;font-size:.88rem}
+.links a{padding:8px 14px;border-radius:999px;color:var(--ink-2);transition:background .25s,color .25s}
+.links a:hover,.links a.active{background:var(--stone);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:999px;font-weight:500;font-size:.92rem;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn svg{width:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(11,15,20,.5)}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(11,15,20,.55)}
+.btn-teal{background:var(--teal-brand);color:var(--ink);box-shadow:0 8px 24px -8px rgba(0,209,178,.7)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,209,178,.8)}
+.btn-line{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:.85rem}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);place-items:center}
+.burger svg{width:20px}
+
+/* hero */
+.hero{padding-top:150px;padding-bottom:70px;isolation:isolate;overflow-x:clip}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.8rem;color:var(--ink-2)}
+.pill b{background:var(--teal-soft);color:#007A69;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.72rem}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.04;font-weight:600;margin:24px 0 22px}
+.hero h1 .thin{font-weight:300}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 70ms)}
+.ready .hero h1 .w>span{transform:none}
+.lead{font-size:clamp(1.02rem,1.3vw,1.14rem);color:var(--muted);max-width:520px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.needs{margin-top:32px}
+.needs p{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.needs div{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);font-size:.82rem;color:var(--ink-2);transition:all .3s var(--ease)}
+.needs button:hover{border-color:var(--teal);color:#007A69;background:var(--teal-soft);transform:translateY(-2px)}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.trust div{font-size:.78rem;color:var(--muted)}
+.trust b{display:block;font-size:1.3rem;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.up{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ready .up{opacity:1;transform:none}
+.ready .u1{transition-delay:.25s}.ready .u2{transition-delay:.4s}.ready .u3{transition-delay:.55s}.ready .u4{transition-delay:.7s}
+
+/* hero stage */
+.stage{position:relative;height:540px}
+.mock{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.ready .mock{opacity:1;transform:none}
+.ready .mock.m2{transition-delay:.25s}.ready .mock.m3{transition-delay:.5s}.ready .mock.m4{transition-delay:.7s}
+.mock .float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.m1{top:0;left:0;right:40px;padding:22px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mhead span{font-size:.8rem;font-weight:600}
+.mhead i{display:flex;gap:5px}.mhead i b{width:8px;height:8px;border-radius:50%;background:var(--stone-2)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;font-size:.66rem;color:var(--muted)}
+.kpi b{font-size:1.02rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:.66rem;color:#007A69;background:var(--teal-soft);padding:1px 6px;border-radius:999px;margin-left:4px}
+.chart{width:100%;height:120px}
+.chart .ln{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 2.2s var(--ease) .6s}
+.chart .ar{opacity:0;transition:opacity 1.2s 1.4s}
+.ready .chart .ln{stroke-dashoffset:0}.ready .chart .ar{opacity:1}
+.chart .pt{fill:var(--surface);stroke:var(--teal);stroke-width:2.5;opacity:0;transition:opacity .4s 2.4s}
+.ready .chart .pt{opacity:1}
+.m2{left:-26px;bottom:20px;width:min(340px,80%);padding:16px}
+.chat-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:.7rem;font-weight:700}
+.chat-h b{font-size:.82rem;display:block;line-height:1.2}
+.chat-h small{font-size:.68rem;color:#007A69}
+.chat-h small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal-brand);margin-right:5px;vertical-align:middle}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:150px}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.78rem;line-height:1.45;animation:pop .45s var(--ease)}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.bub.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.act{display:flex;gap:6px;background:none;border:0;padding:0}
+.bub.act span{font-size:.72rem;padding:6px 10px;border-radius:999px;background:var(--teal-soft);color:#007A69;font-weight:500}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{50%{transform:translateY(-4px);opacity:.4}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.m3{right:0;bottom:120px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:.78rem}
+.m3 .ok{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;color:#007A69}
+.m3 .ok svg{width:16px}
+.m3 b{display:block;font-size:.8rem}.m3 small{color:var(--muted);font-size:.7rem}
+.m4{right:22px;bottom:-6px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.ring{width:54px;height:54px}
+.ring circle{fill:none;stroke-width:6}
+.ring .bgc{stroke:var(--stone)}
+.ring .fg{stroke:url(#ringGrad);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;transition:stroke-dashoffset 1.8s var(--ease) 1.2s;transform:rotate(-90deg);transform-origin:center}
+.ready .ring .fg{stroke-dashoffset:9}
+.m4 b{display:block;font-size:1.1rem;font-weight:600}.m4 small{font-size:.7rem;color:var(--muted)}
+
+/* industries strip */
+.strip{padding-block:30px;border-block:1px solid var(--line);background:var(--surface);overflow:hidden;position:relative}
+.strip p{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.track{display:flex;width:max-content;gap:14px;animation:mq 36s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:.86rem;color:var(--ink-2);white-space:nowrap}
+.track span i{font-style:normal}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:100px;z-index:2}
+.strip::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.strip::after{right:0;background:linear-gradient(-90deg,var(--surface),transparent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveal */
+.rv{opacity:.25;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}.rv[data-d="2"]{transition-delay:.16s}.rv[data-d="3"]{transition-delay:.24s}.rv[data-d="4"]{transition-delay:.32s}.rv[data-d="5"]{transition-delay:.4s}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"ia ia web" "ia ia data" "app cloud iot";gap:16px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s;display:flex;flex-direction:column}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(0,179,154,.3)}
+.tile h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:.92rem}
+.tile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tile .tags span{font-size:.7rem;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.tile .vis{margin-top:auto;padding-top:22px}
+.t-ia{grid-area:ia;background:linear-gradient(160deg,#F2FCFA,#fff 55%)}
+.t-ia h3{font-size:1.6rem}
+.t-web{grid-area:web}.t-data{grid-area:data}.t-app{grid-area:app}.t-cloud{grid-area:cloud}.t-iot{grid-area:iot}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:var(--teal-soft);color:#007A69;transition:transform .5s var(--ease)}
+.tile:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.blue{background:var(--blue-soft);color:#0072B5}.ico.orange{background:var(--accent-soft);color:#B35F00}
+/* ia visual */
+.net{width:100%;height:220px}
+.net line{stroke:var(--teal);stroke-opacity:.25;stroke-width:1.2}
+.net circle{fill:var(--surface);stroke:var(--teal);stroke-width:2}
+.net circle.hot{fill:var(--teal-brand);animation:hot 2.4s ease-in-out infinite}
+@keyframes hot{50%{r:9}}
+.net .sig{stroke:var(--blue);stroke-width:2.2;stroke-opacity:1;stroke-dasharray:12 400;animation:sig 3s linear infinite}
+@keyframes sig{from{stroke-dashoffset:412}to{stroke-dashoffset:0}}
+/* web visual */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.browser .bar{display:flex;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.browser .bar i{width:7px;height:7px;border-radius:50%;background:var(--stone-2)}
+.browser .rows{padding:12px;display:grid;gap:8px}
+.sk{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--stone) 25%,#F5F8FA 50%,var(--stone) 75%);background-size:200% 100%;animation:shim 2s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+/* data visual */
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--stone);height:var(--h);transition:height .8s var(--ease),background .5s}
+.t-data:hover .bars i,.t-data.in .bars i{background:linear-gradient(180deg,var(--blue),#7CC5F5)}
+.t-data:hover .bars i:nth-child(odd){height:calc(var(--h) * 1.25)}
+/* app visual */
+.phone{width:120px;height:170px;margin-inline:auto;border:2px solid var(--ink);border-radius:22px;padding:14px 10px;position:relative;overflow:hidden;background:var(--bg)}
+.phone::before{content:"";position:absolute;top:6px;left:50%;width:34px;height:5px;border-radius:5px;background:var(--ink);transform:translateX(-50%)}
+.phone .feed{display:grid;gap:7px;animation:feed 6s var(--ease) infinite}
+.phone .feed i{height:34px;border-radius:9px;background:var(--surface);border:1px solid var(--line);display:block}
+.phone .feed i:nth-child(2n){background:var(--teal-soft)}
+@keyframes feed{0%,20%{transform:none}50%,70%{transform:translateY(-82px)}100%{transform:none}}
+/* cloud visual */
+.uptime{display:flex;gap:3px;height:28px}
+.uptime i{flex:1;border-radius:3px;background:var(--teal-brand);opacity:.85}
+.uptime i.w{background:var(--accent);opacity:.7}
+.big{font-size:1.9rem;font-weight:600;letter-spacing:-.03em;margin-top:10px}
+.big small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:0}
+/* iot visual */
+.wave{width:100%;height:70px}
+.wave path{fill:none;stroke:var(--accent);stroke-width:2}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.switch{display:inline-flex;padding:5px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;margin-top:28px}
+.switch button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--muted);transition:color .4s}
+.switch button.on{color:#fff}
+.switch .knob{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:transform .5s var(--ease),width .5s var(--ease)}
+.ba-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow-lg)}
+.ba-row{padding:18px 0;border-bottom:1px solid var(--line)}
+.ba-row:last-of-type{border-bottom:0}
+.ba-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:.92rem}
+.ba-top b{font-weight:500}
+.ba-top span{font-family:var(--mono);font-size:.82rem;color:var(--muted);transition:color .4s;white-space:nowrap}
+.ba.after .ba-top span{color:#007A69}
+.meter{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;width:var(--a);background:linear-gradient(90deg,#FFB766,var(--accent));transition:width 1.1s var(--ease),background .6s}
+.ba.after .meter i{width:var(--b);background:var(--grad)}
+.ba-note{font-size:.74rem;color:var(--muted);margin-top:18px}
+
+/* process */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.steps .rail{position:absolute;top:31px;left:12%;right:12%;height:2px;background:var(--stone-2);border-radius:2px;overflow:hidden}
+.steps .rail i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0))}
+.step{position:relative;text-align:center;padding:0 10px}
+.step .n{position:relative;z-index:1;width:62px;height:62px;margin:0 auto 22px;border-radius:50%;background:var(--surface);border:2px solid var(--stone-2);display:grid;place-items:center;font-weight:600;font-size:1.1rem;transition:all .5s var(--ease)}
+.step.on .n{border-color:var(--teal);background:var(--ink);color:#fff;box-shadow:0 0 0 8px var(--teal-soft)}
+.step h3{font-size:1.12rem;font-weight:600;margin-bottom:6px}
+.step p{font-size:.9rem;color:var(--muted)}
+.step .t{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ind{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.ind:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.ind .em{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px;background:var(--c);transition:transform .5s var(--ease)}
+.ind:hover .em{transform:scale(1.1) rotate(-6deg)}
+.ind h3{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+.ind p{color:var(--muted);font-size:.9rem}
+.ind ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-size:.85rem;color:var(--ink-2)}
+.ind li{display:flex;gap:8px;align-items:center}
+.ind li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal-brand);flex:0 0 6px}
+.ind::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.5;transition:transform .7s var(--ease)}
+.ind:hover::after{transform:scale(1.6)}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.model{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
+.model:hover{transform:translateY(-6px)}
+.model.dark{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 30px 60px -24px rgba(11,15,20,.55);position:relative;overflow:hidden}
+.model.dark::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,209,178,.35),transparent 70%)}
+.model .tag{align-self:flex-start;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--teal-soft);color:#007A69}
+.model.dark .tag{background:var(--teal-brand);color:var(--ink)}
+.model h3{font-size:1.35rem;font-weight:600}
+.model .for{font-size:.9rem;color:var(--muted)}
+.model.dark .for{color:#A9B4C2}
+.model .dur{font-size:2.1rem;font-weight:600;letter-spacing:-.03em}
+.model .dur small{font-size:.84rem;font-weight:400;color:var(--muted);margin-left:6px;letter-spacing:0}
+.model.dark .dur small{color:#A9B4C2}
+.model ul{list-style:none;display:grid;gap:10px;font-size:.9rem;flex:1}
+.model li{display:flex;gap:10px}
+.model li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007A69' stroke-width='3'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.model.dark li::before{background-color:rgba(0,209,178,.2)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;transition:box-shadow .4s,border-color .4s}
+.qa.open{box-shadow:var(--shadow);border-color:var(--line-2)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;background:none;border:0;font-size:1rem;font-weight:500;text-align:left;color:var(--ink)}
+.qa .pm{flex:0 0 30px;height:30px;border-radius:50%;background:var(--bg);position:relative;transition:background .3s,transform .5s var(--ease)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.qa.open .pm{background:var(--teal-soft);transform:rotate(180deg)}
+.qa.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 22px 22px;color:var(--muted);font-size:.94rem}
+
+/* contact */
+.contact{position:relative;border-radius:36px;padding:clamp(30px,5vw,64px);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;gap:56px;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px circle at 0% 0%,#D9F7F1,transparent 60%),radial-gradient(500px circle at 100% 100%,#DDEFFC,transparent 60%)}
+.contact h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;font-weight:600;margin:14px 0 16px}
+.contact h2 span{font-weight:300}
+.contact .side p{color:var(--muted)}
+.perks{list-style:none;display:grid;gap:14px;margin-top:30px}
+.perks li{display:flex;gap:12px;align-items:center;font-size:.92rem}
+.perks li i{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:#007A69}
+.perks li i svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mailrow{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:.92rem;flex-wrap:wrap}
+.copy{font-size:.72rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2)}
+.copy:hover{border-color:var(--ink)}
+form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:.8rem;color:var(--ink-2);transition:all .25s}
+.chips input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--teal);outline-offset:2px}
+.f{display:grid;gap:6px}
+.f label{font-size:.8rem;font-weight:500;color:var(--ink-2)}
+.f input,.f textarea{width:100%;font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .3s,box-shadow .3s,background .3s;resize:vertical}
+.f textarea{min-height:110px}
+.f input:focus,.f textarea:focus{background:var(--surface);border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,179,154,.14)}
+.f input.bad{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,0,.14)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.assure{font-size:.74rem;color:var(--muted);text-align:center}
+.ok{display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);color:#007A69;font-size:.88rem}
+.ok.show{display:flex;animation:pop .5s var(--ease)}
+
+/* footer */
+footer{margin-top:110px;background:var(--ink);color:#C9D1DA;border-radius:36px 36px 0 0;overflow:hidden;position:relative}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-block:70px 40px}
+footer .brand{color:#fff}
+footer .brand b{color:var(--teal-brand)}
+footer h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#7D8896;font-weight:400;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.9rem}
+footer ul a:hover{color:var(--teal-brand)}
+.foot .tag{margin-top:14px;font-size:.9rem;color:#8994A2}
+.giant{font-size:clamp(3.4rem,14.5vw,14rem);font-weight:600;letter-spacing:-.06em;line-height:.85;text-align:center;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 28px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#7D8896}
+.credit{text-align:center;font-size:.78rem;color:#7D8896;padding-bottom:30px}
+.credit b{color:var(--teal-brand);font-weight:500}
+
+/* mobile cta + to top */
+.m-cta{display:none}
+.top{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;transform:translateY(16px);transition:all .4s var(--ease)}
+.top.show{opacity:1;transform:none}
+.top svg{width:18px}
+section[id]{scroll-margin-top:90px}
+
+/* responsive */
+@media (max-width:1020px){
+  .links,.nav .btn-sm{display:none}
+  .burger{display:grid}
+  .nav.open .nav-in{background:rgba(255,255,255,.96);border-color:var(--line);box-shadow:var(--shadow-lg);border-radius:24px;flex-wrap:wrap}
+  .nav.open .links{display:flex;flex-direction:column;width:100%;padding:8px 0 4px;font-size:1.05rem}
+  .hero-grid,.ba,.faq,.contact{grid-template-columns:1fr;gap:48px}
+  .stage{height:520px;max-width:560px;margin-inline:auto;width:100%}
+  .bento{grid-template-columns:1fr 1fr;grid-template-areas:"ia ia" "web data" "app cloud" "iot iot"}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps .rail{display:none}
+  .inds,.models{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .m-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}
+  .m-cta.show{transform:none}
+  .m-cta .btn{flex:1}
+  .top{bottom:90px}
+  footer{padding-bottom:70px}
+}
+@media (max-width:640px){
+  .hero{padding-top:120px}
+  .stage{height:600px}
+  .m1{right:0}
+  .m2{left:0;bottom:84px;width:90%}
+  .m3{display:none}
+  .m4{right:0;bottom:0}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){display:none}
+  .bento{grid-template-columns:1fr;grid-template-areas:"ia" "web" "data" "app" "cloud" "iot"}
+  .steps,.inds,.models,.two{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .trust{gap:20px}
+  .blob.b1{width:340px;height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.up,.mock{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nvInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0F14"/><stop offset="1" stop-color="#3A4552"/></linearGradient>
+    <linearGradient id="nvWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C3CF"/></linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D1B2"/><stop offset="1" stop-color="#0091E6"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 62 60">
+      <g fill="none" stroke="#00B39A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17 H26 L38 31"/><path d="M10 45 H30 L38 31"/><path d="M38 31 L56 12"/></g>
+      <circle cx="9" cy="17" r="5.5" fill="#00B39A"/><circle cx="9" cy="45" r="5.5" fill="#00B39A"/><path d="M48 7 H62 V21 Z" fill="#00B39A"/>
+    </symbol>
+    <symbol id="logoInk" viewBox="0 0 132 60"><use href="#mark" width="62" height="60"/><path d="M62 50 V12 H71 L86 36 L101 12 H113 L91 50 H82 L71 31 V50 Z" fill="url(#nvInk)"/></symbol>
+    <symbol id="logoWhite" viewBox="0 0 132 60"><use href="#mark" width="62" height="60"/><path d="M62 50 V12 H71 L86 36 L101 12 H113 L91 50 H82 L71 31 V50 Z" fill="url(#nvWhite)"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-in">
+      <a href="#inicio" class="brand" aria-label="NeuroVector, ir al inicio"><svg viewBox="0 0 132 60"><use href="#logoInk"/></svg><span>Neuro<b>Vector</b></span></a>
+      <nav class="links" id="links">
+        <a href="#servicios">Servicios</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#industrias">Industrias</a>
+        <a href="#planes">Planes</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a href="#contacto" class="btn btn-ink btn-sm">Agenda una llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<section class="hero">
+  <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="dots"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <a href="#contacto" class="pill up"><b>Nuevo</b> Diagnóstico de IA para tu empresa →</a>
+      <h1 id="h1">Tecnología <span class="thin">clara para</span> empresas que <span class="grad-text">quieren crecer.</span></h1>
+      <p class="lead up u1">En NeuroVector creamos software, apps e inteligencia artificial a la medida. Te explicamos todo sin tecnicismos y ves avances cada semana.</p>
+      <div class="cta-row up u2">
+        <a href="#contacto" class="btn btn-ink">Agenda una llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#proceso" class="btn btn-line">¿Cómo trabajamos?</a>
+      </div>
+      <div class="needs up u3">
+        <p>¿Qué necesitas? Elige una opción:</p>
+        <div>
+          <button type="button" data-need="k3" data-msg="Necesito una app móvil.">📱 Una app</button>
+          <button type="button" data-need="k2" data-msg="Necesito un sistema web.">💻 Un sistema web</button>
+          <button type="button" data-need="k1" data-msg="Quiero usar inteligencia artificial en mi empresa.">✨ Usar IA</button>
+          <button type="button" data-need="k4" data-msg="Quiero automatizar procesos y entender mis datos.">⚙️ Automatizar</button>
+        </div>
+      </div>
+      <div class="trust up u4">
+        <div><b>7 días</b>a tu primer demo</div>
+        <div><b>100%</b>el código es tuyo</div>
+        <div><b>48 h</b>para tu propuesta</div>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="mock m1"><div class="float" style="animation-delay:-2s">
+        <div class="mhead"><span>Panel de ventas</span><i><b></b><b></b><b></b></i></div>
+        <div class="kpis">
+          <div class="kpi"><small>Ventas hoy</small><b>$<span class="cnt" data-to="184320">0</span></b></div>
+          <div class="kpi"><small>Pedidos</small><b class="cnt" data-to="312">0</b><em>+12%</em></div>
+          <div class="kpi"><small>Clientes</small><b class="cnt" data-to="1284">0</b></div>
+        </div>
+        <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+          <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D1B2" stop-opacity=".25"/><stop offset="1" stop-color="#00D1B2" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="rgba(11,15,20,.06)"><path d="M0 30H400M0 60H400M0 90H400"/></g>
+          <path class="ar" d="M0 100 L40 92 L80 96 L120 78 L160 82 L200 60 L240 66 L280 44 L320 50 L360 26 L400 18 V120 H0Z" fill="url(#ag)"/>
+          <path class="ln" d="M0 100 L40 92 L80 96 L120 78 L160 82 L200 60 L240 66 L280 44 L320 50 L360 26 L400 18"/>
+          <circle class="pt" cx="360" cy="26" r="5"/>
+        </svg>
+      </div></div>
+
+      <div class="mock m2"><div class="float">
+        <div class="chat-h"><div class="av">NV</div><div><b>Asistente de IA</b><small>En línea</small></div></div>
+        <div class="msgs" id="msgs"></div>
+      </div></div>
+
+      <div class="mock m3"><div class="float" style="animation-delay:-4s;display:flex;align-items:center;gap:10px">
+        <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><b>Orden #2381 enviada</b><small>Proveedor notificado · hace 1 min</small></span>
+      </div></div>
+
+      <div class="mock m4"><div class="float" style="animation-delay:-1s;display:flex;align-items:center;gap:12px">
+        <svg class="ring" viewBox="0 0 60 60"><circle class="bgc" cx="30" cy="30" r="24"/><circle class="fg" cx="30" cy="30" r="24"/></svg>
+        <span><b>94%</b><small>precisión del modelo</small></span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES STRIP -->
+<div class="strip" aria-hidden="true">
+  <p>Soluciones para empresas de</p>
+  <div class="track">
+    <span><i>🌾</i>Agroindustria</span><span><i>🏥</i>Salud</span><span><i>🏭</i>Manufactura</span><span><i>🚚</i>Logística</span><span><i>🛒</i>Comercio</span><span><i>⛏️</i>Minería</span><span><i>☀️</i>Energía</span><span><i>🏗️</i>Construcción</span><span><i>🎓</i>Educación</span>
+    <span><i>🌾</i>Agroindustria</span><span><i>🏥</i>Salud</span><span><i>🏭</i>Manufactura</span><span><i>🚚</i>Logística</span><span><i>🛒</i>Comercio</span><span><i>⛏️</i>Minería</span><span><i>☀️</i>Energía</span><span><i>🏗️</i>Construcción</span><span><i>🎓</i>Educación</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="label">Servicios</span>
+      <h2>Todo lo que tu empresa necesita, <span>en un solo equipo.</span></h2>
+      <p>Diseño, desarrollo e inteligencia artificial trabajando juntos desde el primer día. Sin intermediarios.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-ia rv" data-d="1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <h3>Inteligencia Artificial</h3>
+        <p>Asistentes que responden a tus clientes, agentes que automatizan tareas y modelos que predicen ventas o inventario. Conectados a tus datos reales.</p>
+        <div class="tags"><span>Chatbots</span><span>Agentes</span><span>Predicción</span><span>Visión por computadora</span></div>
+        <div class="vis">
+          <svg class="net" viewBox="0 0 400 220" id="netSvg"></svg>
+        </div>
+      </article>
+      <article class="tile t-web rv" data-d="2">
+        <div class="ico blue"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+        <h3>Sistemas web</h3>
+        <p>Plataformas, portales y sistemas internos que reemplazan hojas de cálculo.</p>
+        <div class="vis"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="rows"><span class="sk" style="width:60%"></span><span class="sk"></span><span class="sk" style="width:80%"></span></div></div></div>
+      </article>
+      <article class="tile t-data rv" data-d="3">
+        <div class="ico blue"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Datos y tableros</h3>
+        <p>Tus números del día, claros y en un solo lugar.</p>
+        <div class="vis"><div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:95%"></i></div></div>
+      </article>
+      <article class="tile t-app rv" data-d="1">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Apps móviles</h3>
+        <p>Para iOS y Android, listas para publicarse.</p>
+        <div class="vis"><div class="phone"><div class="feed"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </article>
+      <article class="tile t-cloud rv" data-d="2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7Z"/></svg></div>
+        <h3>Nube y soporte</h3>
+        <p>Servidores, respaldos y monitoreo 24/7.</p>
+        <div class="vis"><div class="uptime" id="uptime"></div><div class="big">99.9%<small>disponibilidad objetivo</small></div></div>
+      </article>
+      <article class="tile t-iot rv" data-d="3">
+        <div class="ico orange"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
+        <h3>IoT y automatización</h3>
+        <p>Sensores y máquinas conectadas a tu software.</p>
+        <div class="vis"><svg class="wave" viewBox="0 0 300 70" preserveAspectRatio="none"><path id="wavePath" d=""/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sec" id="resultados" style="padding-top:0">
+  <div class="wrap ba" id="ba">
+    <div class="rv">
+      <span class="label">Resultados</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>Menos trabajo manual, <span>más tiempo para crecer.</span></h2>
+        <p>Así cambia el día a día de una empresa cuando sus procesos se automatizan. Cambia entre las dos vistas para comparar.</p>
+      </div>
+      <div class="switch" role="group" aria-label="Comparar">
+        <span class="knob" id="knob"></span>
+        <button type="button" class="on" id="bBefore" aria-pressed="true">Hoy</button>
+        <button type="button" id="bAfter" aria-pressed="false">Con NeuroVector</button>
+      </div>
+    </div>
+    <div class="ba-card rv" data-d="2">
+      <div class="ba-row"><div class="ba-top"><b>Captura de pedidos</b><span data-a="6 h al día" data-b="25 min al día">6 h al día</span></div><div class="meter"><i style="--a:92%;--b:10%"></i></div></div>
+      <div class="ba-row"><div class="ba-top"><b>Reporte de ventas</b><span data-a="2 días" data-b="Al instante">2 días</span></div><div class="meter"><i style="--a:75%;--b:5%"></i></div></div>
+      <div class="ba-row"><div class="ba-top"><b>Atención a clientes</b><span data-a="Horario de oficina" data-b="24/7 con IA">Horario de oficina</span></div><div class="meter"><i style="--a:35%;--b:100%"></i></div></div>
+      <div class="ba-row"><div class="ba-top"><b>Errores de captura</b><span data-a="Frecuentes" data-b="Casi cero">Frecuentes</span></div><div class="meter"><i style="--a:60%;--b:4%"></i></div></div>
+      <p class="ba-note">Ejemplo ilustrativo. Los resultados de cada empresa dependen de sus procesos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="proceso" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="label">Proceso</span>
+      <h2>Cuatro pasos, <span>cero sorpresas.</span></h2>
+      <p>Sabes qué se hace, cuándo y cuánto cuesta desde el principio.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="step"><div class="n">1</div><h3>Platicamos</h3><p>Una llamada de 30 minutos para entender tu idea y tu operación.</p><span class="t">Día 1</span></div>
+      <div class="step"><div class="n">2</div><h3>Propuesta</h3><p>Alcance, tiempos y precio cerrado, explicado en palabras simples.</p><span class="t">48 horas</span></div>
+      <div class="step"><div class="n">3</div><h3>Construimos</h3><p>Avances cada semana y un primer demo funcional en 7 días.</p><span class="t">Semanas 1–10</span></div>
+      <div class="step"><div class="n">4</div><h3>Lanzamos</h3><p>Publicamos, capacitamos a tu equipo y damos soporte.</p><span class="t">Y después</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sec" id="industrias">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">Industrias</span>
+      <h2>Hablamos el idioma <span>de tu industria.</span></h2>
+      <p>Ejemplos de lo que podemos construir según tu sector.</p>
+    </div>
+    <div class="inds">
+      <article class="ind rv" data-d="1" style="--c:#E2F8F4"><div class="em">🌾</div><h3>Agroindustria</h3><p>Monitorea cultivos y anticipa la cosecha.</p><ul><li>Sensores de riego</li><li>Pronóstico de rendimiento</li><li>App para campo</li></ul></article>
+      <article class="ind rv" data-d="2" style="--c:#E3F2FD"><div class="em">🏥</div><h3>Salud</h3><p>Agenda, expediente y apoyo al diagnóstico.</p><ul><li>Citas en línea</li><li>Expediente digital</li><li>IA para estudios</li></ul></article>
+      <article class="ind rv" data-d="3" style="--c:#FFF1E0"><div class="em">🏭</div><h3>Manufactura</h3><p>Calidad y producción en tiempo real.</p><ul><li>Inspección con cámaras</li><li>Mantenimiento predictivo</li><li>Tablero de planta</li></ul></article>
+      <article class="ind rv" data-d="1" style="--c:#EDEBFF"><div class="em">🚚</div><h3>Logística</h3><p>Flotas, rutas y entregas bajo control.</p><ul><li>Rastreo GPS</li><li>Optimización de rutas</li><li>App para operadores</li></ul></article>
+      <article class="ind rv" data-d="2" style="--c:#FDE8EF"><div class="em">🛒</div><h3>Comercio</h3><p>Vende más y nunca te quedes sin inventario.</p><ul><li>Tienda en línea</li><li>Chatbot de ventas</li><li>Pronóstico de demanda</li></ul></article>
+      <article class="ind rv" data-d="3" style="--c:#FFF6D6"><div class="em">☀️</div><h3>Minería y energía</h3><p>Operación conectada y segura.</p><ul><li>Telemetría de equipos</li><li>Seguridad en sitio</li><li>Monitoreo solar</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="sec" id="planes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="label">Planes</span>
+      <h2>Elige cómo <span>quieres empezar.</span></h2>
+      <p>Cada proyecto se cotiza según su alcance. Siempre con precio cerrado antes de empezar.</p>
+    </div>
+    <div class="models">
+      <article class="model rv" data-d="1">
+        <span class="tag">Validar</span><h3>Sprint de IA</h3><p class="for">Para probar si la IA resuelve un problema de tu negocio.</p>
+        <div class="dur">2<small>semanas</small></div>
+        <ul><li>Diagnóstico de datos y procesos</li><li>Prototipo con tus datos</li><li>Reporte de viabilidad y costos</li></ul>
+        <a href="#contacto" class="btn btn-line" data-plan="Sprint de IA">Solicitar sprint</a>
+      </article>
+      <article class="model dark rv" data-d="2">
+        <span class="tag">Ideal para empezar</span><h3>Proyecto completo</h3><p class="for">Un producto terminado con alcance, fechas y precio definidos.</p>
+        <div class="dur">8–12<small>semanas</small></div>
+        <ul><li>Diseño de la experiencia</li><li>Web, app o ambos</li><li>Publicación y capacitación</li><li>3 meses de soporte</li></ul>
+        <a href="#contacto" class="btn btn-teal" data-plan="Proyecto completo">Cotizar proyecto</a>
+      </article>
+      <article class="model rv" data-d="3">
+        <span class="tag">Escalar</span><h3>Equipo dedicado</h3><p class="for">Ingenieros trabajando contigo de forma continua.</p>
+        <div class="dur">Mensual<small>flexible</small></div>
+        <ul><li>Ingenieros senior asignados</li><li>Se integran a tu equipo</li><li>Crece o reduce cuando quieras</li></ul>
+        <a href="#contacto" class="btn btn-line" data-plan="Equipo dedicado">Armar mi equipo</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="preguntas" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="rv">
+      <span class="label">Preguntas</span>
+      <div class="sec-head"><h2>¿Tienes dudas? <span>Es normal.</span></h2><p>Si no encuentras tu respuesta, escríbenos y te contestamos en menos de 24 horas.</p></div>
+      <a href="#contacto" class="btn btn-line">Hacer una pregunta</a>
+    </div>
+    <div class="rv" data-d="2">
+      <div class="qa open"><button type="button" aria-expanded="true">¿Cuánto cuesta un proyecto?<span class="pm"></span></button><div class="ans"><div><p>Depende de lo que necesites. Después de una llamada de 30 minutos te enviamos en 48 horas una propuesta con precio cerrado, entregables y fechas.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">No sé nada de tecnología, ¿puedo trabajar con ustedes?<span class="pm"></span></button><div class="ans"><div><p>Claro. Nuestro trabajo es entender tu negocio y explicarte cada decisión en palabras simples. Tú te enfocas en tu empresa.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">¿Cuánto tiempo tarda?<span class="pm"></span></button><div class="ans"><div><p>Un proyecto típico toma de 8 a 12 semanas. Desde la primera semana ves avances y en 7 días tienes un primer demo.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">¿De quién es el código?<span class="pm"></span></button><div class="ans"><div><p>Tuyo. Al terminar te entregamos el código, la documentación y todos los accesos.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">¿Necesito tener datos para usar IA?<span class="pm"></span></button><div class="ans"><div><p>No siempre. Muchas soluciones funcionan con tus documentos o información que ya tienes. Te decimos qué es posible en el diagnóstico.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">¿Qué pasa después del lanzamiento?<span class="pm"></span></button><div class="ans"><div><p>Incluimos soporte y monitoreo. Después puedes contratar mantenimiento mensual o seguir creciendo el producto con nosotros.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="side">
+        <span class="label">Contacto</span>
+        <h2>Cuéntanos tu idea. <span>Nosotros la hacemos realidad.</span></h2>
+        <p>Agenda una llamada de 30 minutos, sin costo ni compromiso.</p>
+        <ul class="perks">
+          <li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Respuesta en menos de 24 horas</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4V6Z"/></svg></i>Te explicamos todo sin tecnicismos</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></i>Tus datos son confidenciales</li>
+        </ul>
+        <div class="mailrow"><span id="mail">hola@neurovector.mx</span><button type="button" class="copy" id="copyMail">Copiar correo</button></div>
+        <p style="margin-top:8px;font-size:.88rem">Hermosillo, Sonora · México</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="chips" role="group" aria-label="¿Qué necesitas?">
+          <input type="checkbox" id="k1"><label for="k1">IA</label>
+          <input type="checkbox" id="k2"><label for="k2">Sistema web</label>
+          <input type="checkbox" id="k3"><label for="k3">App móvil</label>
+          <input type="checkbox" id="k4"><label for="k4">Automatización</label>
+        </div>
+        <div class="two">
+          <div class="f"><label for="fname">Nombre</label><input id="fname" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="f"><label for="fcompany">Empresa</label><input id="fcompany" autocomplete="organization" placeholder="Opcional"></div>
+        </div>
+        <div class="f"><label for="femail">Correo</label><input id="femail" type="email" autocomplete="email" placeholder="tu@empresa.com"></div>
+        <div class="f"><label for="fmsg">¿En qué te ayudamos?</label><textarea id="fmsg" placeholder="Cuéntanos brevemente tu idea o problema"></textarea></div>
+        <button type="submit" class="btn btn-ink">Enviar mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="assure">Sin compromiso · Respuesta en menos de 24 h</p>
+        <div class="ok" id="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> ¡Gracias! Te contactaremos muy pronto.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a href="#inicio" class="brand"><svg viewBox="0 0 132 60"><use href="#logoWhite"/></svg><span>Neuro<b>Vector</b></span></a><p class="tag">Build what’s next. Software, IA e ingeniería desde Hermosillo, Sonora.</p></div>
+    <div><h4>Servicios</h4><ul><li><a href="#servicios">Inteligencia Artificial</a></li><li><a href="#servicios">Sistemas web</a></li><li><a href="#servicios">Apps móviles</a></li><li><a href="#servicios">Nube y soporte</a></li></ul></div>
+    <div><h4>Empresa</h4><ul><li><a href="#proceso">Proceso</a></li><li><a href="#industrias">Industrias</a></li><li><a href="#planes">Planes</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+    <div><h4>Social</h4><ul><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">Instagram</a></li></ul></div>
+  </div>
+  <div class="giant">NeuroVector</div>
+  <div class="wrap fbot"><span>© <span id="yr"></span> NeuroVector · Software · AI · Engineering</span><span>Hermosillo, Sonora · México</span></div>
+  <p class="credit">Diseñado y desarrollado por <b>Jesus Antonio Aguilar Corrales</b></p>
+</footer>
+
+<div class="m-cta" id="mCta"><a href="#contacto" class="btn btn-ink">Agenda una llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<button class="top" id="top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* split h1 into masked words */
+  const h1 = $('#h1'); let wi = 0;
+  (function walk(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', wi++);
+          w.appendChild(s); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  })(h1);
+  // gradient words: clip per word so the gradient still shows
+  $$('.grad-text .w > span', h1).forEach(s => s.classList.add('grad-text'));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+
+  /* nav, progress, active links, mobile cta */
+  const nav = $('#nav'), prog = $('#progress'), top = $('#top'), mCta = $('#mCta'), contact = $('#contacto');
+  const links = $$('#links a').map(a => [a, $(a.getAttribute('href'))]);
+  function onScroll() {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 20);
+    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    top.classList.toggle('show', y > innerHeight);
+    mCta.classList.toggle('show', y > innerHeight * .5 && contact.getBoundingClientRect().top > innerHeight * .9);
+    let cur = null; links.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = a; });
+    links.forEach(([a]) => a.classList.toggle('active', a === cur));
+    railUpdate();
+  }
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  const burger = $('#burger');
+  burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  $$('#links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  /* reveal + counters */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.id === 'ba' || e.target.closest('#ba')) autoAfter();
+  }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+  function countUp(el) {
+    const to = +el.dataset.to, t0 = performance.now(), dur = 1800;
+    (function f(t) { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString('es-MX'); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  setTimeout(() => $$('.cnt').forEach(countUp), reduce ? 0 : 500);
+
+  /* hero chat loop */
+  const msgs = $('#msgs');
+  const convo = [
+    ['me', '¿Qué producto se va a agotar esta semana?'],
+    ['ai', 'Tornillería M8: te quedan 3 días de inventario según el ritmo de ventas.'],
+    ['ai', '¿Genero la orden de compra con tu proveedor habitual?'],
+    ['act', ''],
+  ];
+  async function chat() {
+    while (true) {
+      msgs.innerHTML = '';
+      for (const [who, text] of convo) {
+        if (who === 'ai') {
+          const t = document.createElement('div'); t.className = 'bub ai typing'; t.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(t);
+          await sleep(reduce ? 0 : 1100); t.remove();
+        }
+        const b = document.createElement('div'); b.className = 'bub ' + who;
+        if (who === 'act') b.innerHTML = '<span>Sí, generar orden</span><span>Ver detalle</span>'; else b.textContent = text;
+        msgs.appendChild(b);
+        await sleep(reduce ? 0 : 900);
+      }
+      if (reduce) return;
+      await sleep(5200);
+    }
+  }
+  setTimeout(chat, reduce ? 0 : 900);
+
+  /* bento visuals */
+  (function net() {
+    const svg = $('#netSvg'); const pts = [];
+    const cols = [[60, [50, 110, 170]], [160, [30, 90, 150, 200]], [260, [60, 120, 180]], [350, [110]]];
+    cols.forEach(([x, ys]) => ys.forEach(y => pts.push([x, y])));
+    let html = '';
+    for (let c = 0; c < cols.length - 1; c++) cols[c][1].forEach(y1 => cols[c + 1][1].forEach(y2 => html += `<line x1="${cols[c][0]}" y1="${y1}" x2="${cols[c + 1][0]}" y2="${y2}"/>`));
+    html += `<path class="sig" d="M60 110 L160 90 L260 120 L350 110" fill="none"/><path class="sig" d="M60 50 L160 150 L260 180 L350 110" fill="none" style="animation-delay:-1.5s"/>`;
+    pts.forEach(([x, y], i) => html += `<circle cx="${x}" cy="${y}" r="7" class="${i % 3 === 1 ? 'hot' : ''}" style="animation-delay:${(i * .3).toFixed(1)}s"/>`);
+    svg.innerHTML = html;
+  })();
+  $('#uptime').innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${i === 17 ? 'w' : ''}"></i>`).join('');
+  (function wave() {
+    const p = $('#wavePath'); let t = 0;
+    function draw() {
+      let d = '';
+      for (let x = 0; x <= 300; x += 6) { const y = 35 + Math.sin(x / 22 + t) * 14 * Math.sin(x / 90 + t * .3) + Math.sin(x / 9 + t * 2) * 3; d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+      p.setAttribute('d', d); t += .05; if (!reduce) requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* before / after */
+  const ba = $('#ba'), bB = $('#bBefore'), bA = $('#bAfter'), knob = $('#knob');
+  let baTouched = false;
+  function setBA(after) {
+    ba.classList.toggle('after', after);
+    bB.classList.toggle('on', !after); bA.classList.toggle('on', after);
+    bB.setAttribute('aria-pressed', !after); bA.setAttribute('aria-pressed', after);
+    const btn = after ? bA : bB;
+    knob.style.width = btn.offsetWidth + 'px';
+    knob.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+    $$('.ba-top span', ba).forEach(s => s.textContent = after ? s.dataset.b : s.dataset.a);
+  }
+  bB.addEventListener('click', () => { baTouched = true; setBA(false); });
+  bA.addEventListener('click', () => { baTouched = true; setBA(true); });
+  let autoDone = false;
+  function autoAfter() { if (autoDone) return; autoDone = true; setTimeout(() => { if (!baTouched) setBA(true); }, 1600); }
+  setBA(false);
+  addEventListener('resize', () => setBA(ba.classList.contains('after')));
+  if (document.fonts) document.fonts.ready.then(() => setBA(ba.classList.contains('after')));
+
+  /* process rail */
+  const steps = $$('.step'), rail = $('#rail'), stepsEl = $('#steps');
+  function railUpdate() {
+    const r = stepsEl.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight * .75 - r.top) / (r.height + innerHeight * .2), 0), 1);
+    rail.style.setProperty('--p', p);
+    steps.forEach((s, i) => s.classList.toggle('on', p >= i / (steps.length - 1) - .02 || s.getBoundingClientRect().top < innerHeight * .6 && innerWidth <= 1020));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* FAQ */
+  $$('.qa button').forEach(b => b.addEventListener('click', () => {
+    const qa = b.parentElement, open = !qa.classList.contains('open');
+    $$('.qa').forEach(q => { q.classList.remove('open'); $('button', q).setAttribute('aria-expanded', 'false'); });
+    if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* needs shortcuts + plans prefill */
+  function goContact(msg, chip) {
+    if (chip) $$('.chips input').forEach(c => c.checked = c.id === chip);
+    const m = $('#fmsg'); if (!m.value) m.value = msg + ' ';
+    contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => $('#fname').focus({ preventScroll: true }), 800);
+  }
+  $$('[data-need]').forEach(b => b.addEventListener('click', () => goContact(b.dataset.msg, b.dataset.need)));
+  $$('[data-plan]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goContact(`Me interesa el plan: ${a.dataset.plan}.`); }));
+
+  /* copy email */
+  $('#copyMail').addEventListener('click', e => {
+    const b = e.currentTarget;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecciónalo y copia'; setTimeout(() => b.textContent = 'Copiar correo', 1600); };
+    try { navigator.clipboard.writeText($('#mail').textContent).then(() => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar correo', 1400); }, fallback); } catch { fallback(); }
+  });
+
+  /* form (front-end only) */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#fname'), m = $('#femail');
+    const badN = !n.value.trim(), badM = !/^\S+@\S+\.\S+$/.test(m.value);
+    n.classList.toggle('bad', badN); m.classList.toggle('bad', badM);
+    if (badN || badM) { (badN ? n : m).focus(); return; }
+    $('#ok').classList.add('show'); e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>
