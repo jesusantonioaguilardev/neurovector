@@ -343,6 +343,61 @@ section[id]{scroll-margin-top:80px}
 
 .hero{background:linear-gradient(180deg,#EEF9F7 0%,#F7FBFD 45%,#FFFFFF 85%)}
 .milky{opacity:.9}
+/* websites for small businesses */
+.sec-web{padding-block:clamp(80px,10vw,130px);background:linear-gradient(180deg,#FFF6F1 0%,#FFFFFF 38%,#F1FAF8 100%);border-block:1px solid var(--line)}
+.web-head{max-width:780px;margin:0 auto 60px;text-align:center}
+.web-head .kicker{justify-content:center}
+.web-head h2{margin-bottom:18px}
+.web-head p{color:var(--soft);font-size:1.06rem;max-width:640px;margin-inline:auto}
+.web-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.web-examples{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wex{display:flex;flex-direction:column;gap:6px}
+.wex-browser{position:relative;margin-bottom:14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(11,15,20,.4);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.wex:hover .wex-browser{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 34px 60px -30px rgba(11,15,20,.45)}
+.wex-bar{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid var(--line);background:#F6F8FA}
+.wex-bar i{width:8px;height:8px;border-radius:50%;background:#D5DCE3}
+.wex-bar span{margin-left:8px;font-family:var(--mono);font-size:.64rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.wex-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:150px;padding:20px 18px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.wex-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.18);transition:transform .8s var(--ease)}
+.wex:hover .wex-hero::after{transform:scale(1.35)}
+.wex-emoji{font-size:1.8rem;line-height:1.2;margin-bottom:4px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
+.wex-hero b{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+.wex-hero small{font-size:.72rem;opacity:.92}
+.wex-btn{margin-top:10px;font-size:.7rem;font-weight:600;padding:6px 13px;border-radius:999px;background:#fff;color:var(--c2)}
+.wex-rows{display:grid;gap:8px;padding:14px 16px 20px}
+.wex-rows span{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;color:var(--soft);padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.wex-rows span:last-child{border-bottom:0;padding-bottom:0}
+.wex-rows b{font-weight:600;color:var(--text);white-space:nowrap}
+.wa{position:absolute;right:16px;top:56px;z-index:1;width:40px;height:40px;border-radius:50%;background:#25D366;display:grid;place-items:center;animation:wa 2.4s infinite}
+.wa svg{width:22px}
+@keyframes wa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wex .ex{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.wex h3{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
+.wex p{color:var(--muted);font-size:.94rem}
+.web-inc{display:grid;grid-template-columns:.8fr 1.4fr;gap:50px;align-items:start;margin-top:90px}
+.web-inc h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:-.025em;margin-bottom:12px}
+.web-inc p{color:var(--muted)}
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inc{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:.93rem;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.inc:hover{transform:translateX(4px);border-color:rgba(0,168,143,.4);box-shadow:0 10px 24px -16px rgba(11,15,20,.3)}
+.inc .e{font-size:1.3rem;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:var(--panel)}
+.web-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.es{padding:24px 22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.es b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:600;font-size:.9rem;margin-bottom:14px}
+.es h4{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.es p{color:var(--muted);font-size:.88rem}
+.web-note{text-align:center;margin-top:40px;color:var(--soft);font-size:1.02rem}
+.web-note strong{color:var(--text);font-weight:600}
+@media (max-width:980px){
+  .web-examples{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+  .web-inc{grid-template-columns:1fr;gap:26px;margin-top:70px}
+  .web-steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .inc-grid,.web-steps{grid-template-columns:1fr}
+}
+
 /* light bands (friendlier reading, Stone from the brand palette) */
 .light{--panel:#FFFFFF;--panel-2:#F4F7FA;--text:#0B0F14;--muted:#566171;--soft:#3A4552;--line:rgba(11,15,20,.09);--line-2:rgba(11,15,20,.16);--teal:#00957F;background:var(--stone);color:var(--text);color-scheme:light}
 .band{margin-inline:clamp(0px,1.2vw,18px);border-radius:clamp(24px,3vw,44px)}
@@ -491,6 +546,7 @@ main,footer,.stack,.hero{overflow-x:clip}
   <div class="container">
     <a href="#top" class="brand" aria-label="NeuroVector, ir al inicio"><svg viewBox="0 0 132 60"><use href="#logo"/></svg><span>Neuro<b>Vector</b></span></a>
     <nav class="nav-links" id="links">
+      <a href="#paginas">Páginas web</a>
       <div class="has-menu">
         <a href="#servicios">Servicios <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
         <div class="mega">
@@ -561,6 +617,7 @@ main,footer,.stack,.hero{overflow-x:clip}
       </div>
       <div class="quick fade-in d3">
         <span>¿Qué necesitas?</span>
+        <button type="button" data-need="c6" data-msg="Quiero una página web para mi negocio.">Una página web</button>
         <button type="button" data-need="c3" data-msg="Necesito una app móvil.">Una app móvil</button>
         <button type="button" data-need="c2" data-msg="Necesito un sistema web.">Un sistema web</button>
         <button type="button" data-need="c1" data-msg="Quiero usar inteligencia artificial en mi empresa.">Usar IA</button>
@@ -575,6 +632,82 @@ main,footer,.stack,.hero{overflow-x:clip}
     </div>
   </div>
   <div class="scroll-cue fade-in d4"><span></span>Scroll</div>
+</section>
+
+<!-- WEBSITES FOR SMALL BUSINESSES -->
+<section class="sec-web" id="paginas">
+  <div class="container">
+    <div class="web-head reveal">
+      <div class="kicker">Páginas web para negocios</div>
+      <h2>¿Tienes un negocio? <strong>Te hacemos tu página web.</strong></h2>
+      <p>Para salones de belleza, agencias de viajes, consultorios, restaurantes, tiendas y cualquier negocio. Tus clientes te encuentran en Google, ven lo que ofreces y te escriben por WhatsApp con un solo toque.</p>
+      <div class="web-ctas">
+        <button type="button" class="btn btn-primary" data-need="c6" data-msg="Quiero una página web para mi negocio.">Quiero mi página web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <a href="#paginas-incluye" class="btn btn-ghost">¿Qué incluye?</a>
+      </div>
+    </div>
+
+    <div class="web-examples">
+      <article class="wex reveal" data-d="1" style="--c1:#F7A6C4;--c2:#D9487D">
+        <div class="wex-browser">
+          <div class="wex-bar"><i></i><i></i><i></i><span>salonbella.mx</span></div>
+          <div class="wex-hero"><span class="wex-emoji">💇‍♀️</span><b>Salón Bella</b><small>Cabello · Uñas · Maquillaje</small><span class="wex-btn">Agendar cita</span></div>
+          <div class="wex-rows"><span>Corte y peinado <b>$350</b></span><span>Manicure <b>$250</b></span><span>Maquillaje social <b>$600</b></span></div>
+          <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.7-3.6-.4-6.4-3.2-6.8-6.8-.1-1.1.5-2.1 1.7-2.4l.9 2-1 1.3"/></svg></span>
+        </div>
+        <small class="ex">Ejemplo</small>
+        <h3>Salón de belleza</h3>
+        <p>Muestra tus servicios con precios, fotos de tus trabajos y deja que tus clientas agenden su cita por WhatsApp.</p>
+      </article>
+      <article class="wex reveal" data-d="2" style="--c1:#6CC6F5;--c2:#0077C8">
+        <div class="wex-browser">
+          <div class="wex-bar"><i></i><i></i><i></i><span>viajessol.mx</span></div>
+          <div class="wex-hero"><span class="wex-emoji">✈️</span><b>Viajes Sol</b><small>Playas · Europa · Paquetes familiares</small><span class="wex-btn">Cotizar mi viaje</span></div>
+          <div class="wex-rows"><span>Cancún 5 días <b>desde $8,900</b></span><span>Los Cabos 4 días <b>desde $7,500</b></span><span>Europa 12 días <b>desde $42,000</b></span></div>
+          <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.7-3.6-.4-6.4-3.2-6.8-6.8-.1-1.1.5-2.1 1.7-2.4l.9 2-1 1.3"/></svg></span>
+        </div>
+        <small class="ex">Ejemplo</small>
+        <h3>Agencia de viajes</h3>
+        <p>Presenta tus destinos y paquetes con fotos, y recibe solicitudes de cotización directo en tu WhatsApp.</p>
+      </article>
+      <article class="wex reveal" data-d="3" style="--c1:#5FE0C8;--c2:#00927C">
+        <div class="wex-browser">
+          <div class="wex-bar"><i></i><i></i><i></i><span>drmartinez.mx</span></div>
+          <div class="wex-hero"><span class="wex-emoji">🩺</span><b>Dr. Martínez</b><small>Pediatra · Cédula profesional</small><span class="wex-btn">Agendar consulta</span></div>
+          <div class="wex-rows"><span>Consulta general <b>$700</b></span><span>Horario <b>Lun a Vie 9–18 h</b></span><span>Ubicación <b>📍 Ver mapa</b></span></div>
+          <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.7-3.6-.4-6.4-3.2-6.8-6.8-.1-1.1.5-2.1 1.7-2.4l.9 2-1 1.3"/></svg></span>
+        </div>
+        <small class="ex">Ejemplo</small>
+        <h3>Médico o profesionista</h3>
+        <p>Un perfil profesional con tu especialidad, horarios, ubicación y un botón para que tus pacientes agenden.</p>
+      </article>
+    </div>
+
+    <div class="web-inc" id="paginas-incluye">
+      <div class="reveal">
+        <h3>¿Qué incluye tu página?</h3>
+        <p>Todo lo necesario para que tu negocio se vea profesional en internet y tus clientes te contacten fácil.</p>
+      </div>
+      <div class="inc-grid">
+        <div class="inc reveal" data-d="1"><span class="e">📱</span>Se ve perfecta en el celular</div>
+        <div class="inc reveal" data-d="2"><span class="e">💬</span>Botón directo a tu WhatsApp</div>
+        <div class="inc reveal" data-d="1"><span class="e">📍</span>Tu ubicación en Google Maps</div>
+        <div class="inc reveal" data-d="2"><span class="e">📸</span>Galería con tus fotos</div>
+        <div class="inc reveal" data-d="1"><span class="e">📅</span>Citas o reservaciones</div>
+        <div class="inc reveal" data-d="2"><span class="e">🔎</span>Preparada para aparecer en Google</div>
+        <div class="inc reveal" data-d="1"><span class="e">🌐</span>Tu propio dominio (tunegocio.com)</div>
+        <div class="inc reveal" data-d="2"><span class="e">✏️</span>Te ayudamos con los cambios</div>
+      </div>
+    </div>
+
+    <div class="web-steps">
+      <div class="es reveal" data-d="1"><b>1</b><h4>Nos escribes</h4><p>Nos cuentas de tu negocio y qué quieres mostrar.</p></div>
+      <div class="es reveal" data-d="2"><b>2</b><h4>Nos mandas tu info</h4><p>Fotos, servicios y datos de contacto. Por WhatsApp está bien.</p></div>
+      <div class="es reveal" data-d="3"><b>3</b><h4>Ves tu diseño</h4><p>Te lo mostramos y lo ajustamos contigo hasta que te encante.</p></div>
+      <div class="es reveal" data-d="4"><b>4</b><h4>¡Ya estás en línea!</h4><p>Publicamos tu página y la compartes con tus clientes.</p></div>
+    </div>
+    <p class="web-note reveal">No necesitas saber nada de tecnología. <strong>Nosotros nos encargamos de todo.</strong></p>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
@@ -887,7 +1020,8 @@ main,footer,.stack,.hero{overflow-x:clip}
     </div>
     <form id="form" novalidate>
       <div class="chips" role="group" aria-label="Tipo de proyecto">
-        <input type="checkbox" id="c1" checked><label for="c1">Inteligencia Artificial</label>
+        <input type="checkbox" id="c6"><label for="c6">Página web</label>
+        <input type="checkbox" id="c1"><label for="c1">Inteligencia Artificial</label>
         <input type="checkbox" id="c2"><label for="c2">Web</label>
         <input type="checkbox" id="c3"><label for="c3">App móvil</label>
         <input type="checkbox" id="c4"><label for="c4">Datos</label>
@@ -908,7 +1042,7 @@ main,footer,.stack,.hero{overflow-x:clip}
 <footer>
   <div class="container foot">
     <div><a href="#top" class="brand"><svg viewBox="0 0 132 60"><use href="#logo"/></svg><span>Neuro<b>Vector</b></span></a><p class="tag">Build what’s <span class="teal">next.</span></p></div>
-    <div><h4>Servicios</h4><ul><li><a href="#servicios">Inteligencia Artificial</a></li><li><a href="#servicios">Software a la medida</a></li><li><a href="#servicios">Apps móviles</a></li><li><a href="#servicios">Cloud &amp; DevOps</a></li></ul></div>
+    <div><h4>Servicios</h4><ul><li><a href="#paginas">Páginas web</a></li><li><a href="#servicios">Inteligencia Artificial</a></li><li><a href="#servicios">Software a la medida</a></li><li><a href="#servicios">Apps móviles</a></li><li><a href="#servicios">Cloud &amp; DevOps</a></li></ul></div>
     <div><h4>Empresa</h4><ul><li><a href="#soluciones">Soluciones</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#modelos">Colaboración</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
     <div><h4>Social</h4><ul><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">Instagram</a></li></ul></div>
   </div>
@@ -1258,7 +1392,7 @@ main,footer,.stack,.hero{overflow-x:clip}
     let ok = true;
     [$('#name'), $('#email')].forEach(f => { const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)); f.style.borderColor = bad ? 'var(--accent)' : ''; if (bad) ok = false; });
     if (!ok) return;
-    $('#formOk').classList.add('show'); e.target.reset(); $('#c1').checked = true;
+    $('#formOk').classList.add('show'); e.target.reset();
   });
 
   /* resize */
